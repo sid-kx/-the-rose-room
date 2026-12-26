@@ -1,0 +1,11 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ctx={Intl,Date};vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/../js/model.js','utf8'),ctx);const R=ctx.Rose;
+for(const [n,total] of [[7,20],[9,25],[12,35],[15,40],[20,45],[30,60]])assert.equal(R.estimate({roses:n}).total,total);
+const combined=R.estimate({roses:12,crowns:2,butterflies:3,dahlia:2,plumeria:1,writing:true,glitter:true,gems:true});assert.equal(combined.total,79);assert.equal(combined.flowers,15);
+assert.equal(R.estimate({roses:8,glitter:true}).total,null);assert.equal(R.estimate({roses:8,glitter:true}).extras,6);
+assert.throws(()=>R.estimate({roses:0}));assert.throws(()=>R.estimate({roses:7,crowns:-1}));assert.throws(()=>R.estimate({roses:7,dahlia:1.5}));assert.throws(()=>R.estimate({roses:7,butterflies:51}));
+assert.equal(R.monthCells('2028-02').filter(Boolean).length,29);assert.equal(R.monthCells('2027-02').filter(Boolean).length,28);assert.equal(R.monthCells('2026-08').length,42);assert.equal(R.monthCells('2026-12').filter(Boolean).at(-1),'2026-12-31');assert.throws(()=>R.monthCells('2026-13'));assert.equal(R.dateValid('2026-02-30'),false);assert.equal(R.dateValid('2028-02-29'),true);
+assert.equal(R.esc('<img src=x onerror="bad">'), '&lt;img src=x onerror=&quot;bad&quot;&gt;');
+let stored=null;ctx.localStorage={getItem:()=>stored,setItem:(k,v)=>stored=v};ctx.document={querySelector:()=>({addEventListener(){}}),querySelectorAll:()=>[],addEventListener(){}};
+vm.runInContext(fs.readFileSync(__dirname+'/../js/app.js','utf8'),ctx);R.store.update(d=>d.orders.push({id:'sample'}));assert.equal(R.store.read().orders[0].id,'sample');stored='broken';assert.throws(()=>R.store.read());stored=null;ctx.localStorage.setItem=()=>{throw Error('full')};assert.throws(()=>R.store.update(d=>d.submissions.push({id:'sample'})));
+console.log('Passed: all six prices, combined add-ons, custom quotes, invalid quantities, leap years, month grids, date validation, escaping, persistence and storage errors.');

@@ -1,0 +1,168 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="The Rose Room owner login.">
+    <meta name="theme-color" content="#11110f">
+    <title>Owner login · The Rose Room</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/model.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/supabase-client.js" defer></script>
+    <script src="js/supabase-auth.js" defer></script>
+</head>
+
+<body data-page="owner">
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="announcement">
+        HANDCRAFTED IN BRAMPTON <span>✧</span> MADE TO KEEP, MADE FOR YOU
+    </div>
+
+    <header class="site-header">
+        <a class="brand" href="index.html">
+            <span class="monogram">R</span>
+            <span>
+                THE ROSE ROOM
+                <small>LUXURY RIBBON BOUQUETS</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+            Menu <span>☰</span>
+        </button>
+
+        <nav id="navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">Our story</a>
+            <a href="bouquets.html">Bouquets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a class="nav-order" href="order.html">Custom order ↗</a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="login-layout wrap section">
+
+            <div>
+                <p class="eyebrow">THE ROSE ROOM / OWNER ACCESS</p>
+
+                <h1>
+                    Your studio.<br>
+                    <em>Beautifully organized.</em>
+                </h1>
+
+                <p class="lead">
+                    A space for Aikam Bhinder to manage<br>
+                    every order, every detail, every date.
+                </p>
+
+                <img
+                    class="login-photo"
+                    src="assets/images/7fb07ff9feb5ca83.jpg"
+                    alt="Burgundy ribbon roses"
+                    loading="lazy"
+                    width="480"
+                    height="640"
+                >
+            </div>
+
+            <div class="panel login-panel">
+                <p class="eyebrow">WELCOME BACK, AIKAM</p>
+
+                <h2>Owner sign in</h2>
+
+                <p>Sign in with your authorized owner account.</p>
+
+                <form id="login-form" method="post">
+
+                    <label>
+                        Email address
+                        <input
+                            name="email"
+                            type="email"
+                            autocomplete="username"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Password
+                        <input
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </label>
+
+                    <button class="button full" type="submit" disabled>
+                        Sign in ↗
+                    </button>
+
+                </form>
+
+                <p id="auth-status" role="status">
+                    Connecting to secure authentication…
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer wrap">
+        <div class="footer-top">
+
+            <div>
+                <a class="brand" href="index.html">THE ROSE ROOM</a>
+                <p>For the moments you wish<br>could last forever.</p>
+            </div>
+
+            <div>
+                <p class="eyebrow">EXPLORE</p>
+                <a href="bouquets.html">Bouquets</a>
+                <a href="pricing.html">Price list</a>
+                <a href="order.html">Custom orders</a>
+            </div>
+
+            <div>
+                <p class="eyebrow">LET’S CONNECT</p>
+                <a href="https://www.instagram.com/the_rose_.room/?hl=en"
+                   target="_blank" rel="noopener">Instagram ↗</a>
+                <a href="contact.html">Pickup & delivery</a>
+                <a href="policy.html">Ordering policy</a>
+            </div>
+
+            <div>
+                <p class="eyebrow">THE STUDIO</p>
+                <p>Brampton, Ontario<br>Near The Gore Rd & Ebenezer Dr</p>
+                <a href="owner.html">Owner login ↗</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 The Rose Room</span>
+            <span>Thoughtfully made. Beautifully kept.</span>
+            <span>Prices in CAD</span>
+        </div>
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+
+    <noscript>
+        <p class="notice">Enable JavaScript to use the owner dashboard.</p>
+    </noscript>
+
+</body>
+</html>

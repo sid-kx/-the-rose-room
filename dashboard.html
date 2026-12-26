@@ -1,0 +1,402 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="The Rose Room owner dashboard.">
+    <meta name="theme-color" content="#11110f">
+    <title>Owner dashboard · The Rose Room</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/model.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/supabase-client.js" defer></script>
+    <script src="js/supabase-auth.js" defer></script>
+</head>
+
+<body data-page="dashboard">
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="announcement">
+        HANDCRAFTED IN BRAMPTON <span>✧</span> MADE TO KEEP, MADE FOR YOU
+    </div>
+
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="monogram">R</span>
+            <span>
+                THE ROSE ROOM
+                <small>LUXURY RIBBON BOUQUETS</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">
+            Menu <span>☰</span>
+        </button>
+
+        <nav id="navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">Our story</a>
+            <a href="bouquets.html">Bouquets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a class="nav-order" href="order.html">Custom order ↗</a>
+        </nav>
+
+    </header>
+
+    <p id="auth-status" role="status">
+        Checking owner access…
+    </p>
+
+    <main id="main" hidden inert style="display:none">
+
+        <section class="wrap dashboard">
+
+            <div class="dash-heading">
+                <div>
+                    <p class="eyebrow">THE ROSE ROOM / STUDIO</p>
+                    <h1>Hello, <em>Aikam.</em></h1>
+                    <p>Every thoughtful detail, in one place.</p>
+                </div>
+
+                <button class="text-link" id="logout" type="button">
+                    Sign out ↗
+                </button>
+            </div>
+
+            <div class="notice">
+                Owner authentication is enabled.
+                Calendar storage is still local.
+                Use sample customer data only.
+            </div>
+
+            <div class="stats">
+
+                <div>
+                    <span>Orders this month</span>
+                    <strong id="stat-orders">0</strong>
+                </div>
+
+                <div>
+                    <span>Scheduled value · CAD</span>
+                    <strong id="stat-value">$0</strong>
+                </div>
+
+                <div>
+                    <span>New submissions</span>
+                    <strong id="stat-submissions">0</strong>
+                </div>
+
+            </div>
+
+            <div class="dash-tabs" role="group" aria-label="Dashboard view">
+
+                <button data-tab="calendar" aria-pressed="true">
+                    Order calendar
+                </button>
+
+                <button data-tab="submissions" aria-pressed="false">
+                    Submissions <span id="submission-count">0</span>
+                </button>
+
+            </div>
+
+            <section id="calendar-panel">
+
+                <div class="calendar-tools">
+
+                    <div class="actions">
+
+                        <button id="prev-month" class="icon-button"
+                                aria-label="Previous month">
+                            ←
+                        </button>
+
+                        <label class="month-label">
+                            Calendar month
+                            <input id="month-picker" type="month" required>
+                        </label>
+
+                        <button id="next-month" class="icon-button"
+                                aria-label="Next month">
+                            →
+                        </button>
+
+                        <button class="text-link" id="today-month">
+                            Today
+                        </button>
+
+                    </div>
+
+                    <div class="actions">
+
+                        <button class="button secondary" id="print-calendar">
+                            Print calendar ↗
+                        </button>
+
+                        <button class="button" id="new-order">
+                            + Add order
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="muted">
+                    Choose a date to add an order, or select an existing
+                    order to edit it. Past orders are welcome.
+                </p>
+
+                <div class="calendar-scroll">
+                    <div id="calendar" class="calendar"></div>
+                </div>
+
+                <section class="month-orders">
+
+                    <div class="section-heading">
+                        <h2 id="month-title">This month</h2>
+                        <span class="eyebrow">ORDER DETAILS</span>
+                    </div>
+
+                    <div id="month-order-list"></div>
+
+                </section>
+
+            </section>
+
+            <section id="submissions-panel" hidden>
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>New requests</h2>
+                        <p>Review a request, then add it to your calendar when ready.</p>
+                    </div>
+
+                    <label>
+                        Search submissions
+                        <input id="submission-search"
+                               type="search"
+                               placeholder="Name, phone or occasion">
+                    </label>
+
+                </div>
+
+                <div id="submission-list"></div>
+
+            </section>
+
+            <p id="dashboard-status" role="status"></p>
+
+        </section>
+
+        <dialog id="order-editor" aria-labelledby="editor-title">
+
+            <button class="close-dialog" aria-label="Close order editor">
+                ×
+            </button>
+
+            <p class="eyebrow">THE ORDER BOOK</p>
+            <h2 id="editor-title">Add an order</h2>
+
+            <form id="editor-form">
+
+                <input name="id" type="hidden">
+                <input name="submissionId" type="hidden">
+
+                <div class="form-grid">
+
+                    <label>
+                        Customer name *
+                        <input name="customer" required maxlength="100">
+                    </label>
+
+                    <label>
+                        Order date *
+                        <input type="date" name="date" required>
+                    </label>
+
+                    <label>
+                        Time <small>Optional</small>
+                        <input type="time" name="time">
+                    </label>
+
+                    <label>
+                        Price · CAD *
+                        <input type="number"
+                               name="price"
+                               required
+                               min="0"
+                               max="999999"
+                               step="0.01">
+                    </label>
+
+                    <label>
+                        Phone
+                        <input type="tel" name="phone" maxlength="25">
+                    </label>
+
+                    <label>
+                        Instagram
+                        <input name="instagram" maxlength="80">
+                    </label>
+
+                    <label>
+                        Fulfillment
+                        <select name="fulfillment">
+                            <option>Pickup</option>
+                            <option>Delivery</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Status
+                        <select name="status">
+                            <option>Confirmed</option>
+                            <option>In progress</option>
+                            <option>Ready</option>
+                            <option>Completed</option>
+                            <option>Cancelled</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <label>
+                    Bouquet / occasion
+                    <input name="occasion" maxlength="150">
+                </label>
+
+                <label>
+                    Order details
+                    <textarea name="notes" rows="5" maxlength="4000"></textarea>
+                </label>
+
+                <div class="actions">
+
+                    <button class="button" type="submit">
+                        Save order ↗
+                    </button>
+
+                    <button class="button secondary close-action" type="button">
+                        Cancel
+                    </button>
+
+                    <button id="delete-order" class="danger" type="button" hidden>
+                        Delete order
+                    </button>
+
+                </div>
+
+                <p id="editor-status" role="status"></p>
+
+            </form>
+
+        </dialog>
+
+        <dialog id="submission-detail" aria-labelledby="submission-title">
+
+            <button class="close-dialog" aria-label="Close request">
+                ×
+            </button>
+
+            <p class="eyebrow">BOUQUET REQUEST</p>
+            <h2 id="submission-title">Request details</h2>
+
+            <div id="submission-detail-content"></div>
+
+            <div class="actions">
+
+                <button id="schedule-submission" class="button">
+                    Add to calendar ↗
+                </button>
+
+                <button id="delete-submission" class="danger">
+                    Delete submission
+                </button>
+
+            </div>
+
+        </dialog>
+
+        <dialog id="delete-confirm" aria-labelledby="delete-title">
+
+            <h2 id="delete-title">Delete this item?</h2>
+
+            <p id="delete-copy"></p>
+
+            <div class="actions">
+
+                <button id="confirm-delete" class="button">
+                    Delete
+                </button>
+
+                <button class="button secondary close-action">
+                    Keep it
+                </button>
+
+            </div>
+
+        </dialog>
+
+        <section id="print-area" aria-label="Printable month"></section>
+
+    </main>
+
+    <footer class="site-footer wrap">
+
+        <div class="footer-top">
+
+            <div>
+                <a class="brand" href="index.html">THE ROSE ROOM</a>
+                <p>For the moments you wish<br>could last forever.</p>
+            </div>
+
+            <div>
+                <p class="eyebrow">EXPLORE</p>
+                <a href="bouquets.html">Bouquets</a>
+                <a href="pricing.html">Price list</a>
+                <a href="order.html">Custom orders</a>
+            </div>
+
+            <div>
+                <p class="eyebrow">LET’S CONNECT</p>
+                <a href="https://www.instagram.com/the_rose_.room/?hl=en"
+                   target="_blank" rel="noopener">Instagram ↗</a>
+                <a href="contact.html">Pickup & delivery</a>
+                <a href="policy.html">Ordering policy</a>
+            </div>
+
+            <div>
+                <p class="eyebrow">THE STUDIO</p>
+                <p>Brampton, Ontario<br>Near The Gore Rd & Ebenezer Dr</p>
+                <a href="owner.html">Owner login ↗</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 The Rose Room</span>
+            <span>Thoughtfully made. Beautifully kept.</span>
+            <span>Prices in CAD</span>
+        </div>
+
+    </footer>
+
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+
+    <noscript>
+        <p class="notice">Enable JavaScript to use the owner dashboard.</p>
+    </noscript>
+
+</body>
+</html>

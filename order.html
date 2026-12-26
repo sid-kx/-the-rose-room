@@ -1,0 +1,580 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Handcrafted ribbon rose bouquets in Brampton. Personal colours, thoughtful details, and flowers that last. Create your bouquet.">
+    <meta name="theme-color" content="#11110f">
+
+    <title>Create your bouquet · The Rose Room</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script src="js/model.js" defer></script>
+    <script src="js/app.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/supabase-client.js" defer></script>
+
+    <script src="js/order.js" defer></script>
+</head>
+
+<body data-page="order">
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="announcement">
+        HANDCRAFTED IN BRAMPTON <span>✧</span> MADE TO KEEP, MADE FOR YOU
+    </div>
+
+    <header class="site-header">
+
+        <a class="brand" href="index.html">
+            <span class="monogram">R</span>
+            <span>
+                THE ROSE ROOM
+                <small>LUXURY RIBBON BOUQUETS</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle"
+                aria-expanded="false"
+                aria-controls="navigation">
+            Menu <span>☰</span>
+        </button>
+
+        <nav id="navigation" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">Our story</a>
+            <a href="bouquets.html">Bouquets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+            <a class="nav-order" href="order.html">Custom order ↗</a>
+        </nav>
+
+    </header>
+
+    <main id="main">
+
+        <header class="page-intro wrap">
+
+            <p class="eyebrow">CUSTOM ORDERS</p>
+
+            <h1>
+                You imagine it.<br>
+                <em>We make it bloom.</em>
+            </h1>
+
+            <p class="lead">
+                Choose the colours, the little extras, and the moment.
+                We’ll confirm the details before you pay.
+            </p>
+
+        </header>
+
+        <div class="wrap notice">
+            Every bouquet is made especially for you.
+            Submit your request below and The Rose Room will contact
+            you to confirm availability, pricing and pickup or delivery.
+            Have a question?
+            <a href="https://www.instagram.com/the_rose_.room/?hl=en"
+               target="_blank"
+               rel="noopener">
+                Message us on Instagram ↗
+            </a>.
+        </div>
+
+        <section class="wrap section">
+
+            <form id="order-form" class="order-layout" method="post">
+
+                <div class="form-sections">
+
+                    <!-- SECTION 1: RIBBON ROSES -->
+
+                    <fieldset>
+
+                        <legend>
+                            <span>01</span> Your ribbon roses
+                        </legend>
+
+                        <label>
+                            Rose count
+
+                            <select name="roses" id="rose-count">
+                                <option value="7">7 roses — $20 CAD</option>
+                                <option value="9">9 roses — $25 CAD</option>
+                                <option value="12">12 roses — $35 CAD</option>
+                                <option value="15">15 roses — $40 CAD</option>
+                                <option value="20">20 roses — $45 CAD</option>
+                                <option value="30">30 roses — $60 CAD</option>
+                                <option value="custom">
+                                    Custom count — quote required
+                                </option>
+                            </select>
+
+                        </label>
+
+                        <label id="custom-count-label" hidden>
+                            Custom rose count
+
+                            <input type="number"
+                                   name="customCount"
+                                   min="1"
+                                   max="999"
+                                   step="1"
+                                   value="7">
+                        </label>
+
+                        <h3>
+                            Primary ribbon colour
+                            <small>Required</small>
+                        </h3>
+
+                        <div class="swatches" id="primary-colours"></div>
+
+                        <h3>
+                            Secondary colour
+                            <small>Optional</small>
+                        </h3>
+
+                        <div class="swatches" id="secondary-colours"></div>
+
+                        <p class="muted">
+                            More colours available upon request.
+                            Screen colours are approximate.
+                        </p>
+
+                    </fieldset>
+
+                    <!-- SECTION 2: ADD-ONS -->
+
+                    <fieldset>
+
+                        <legend>
+                            <span>02</span> The finishing touches
+                        </legend>
+
+                        <div class="addon-grid">
+
+                            <label class="check">
+                                <input type="checkbox" name="glitter">
+                                Glitter <small>$0.75 / rose</small>
+                            </label>
+
+                            <label class="check">
+                                <input type="checkbox" name="gems">
+                                Gems <small>$0.50 / rose</small>
+                            </label>
+
+                            <label class="check">
+                                <input type="checkbox" name="writing">
+                                Writing <small>$5</small>
+                            </label>
+
+                        </div>
+
+                        <label id="writing-label" hidden>
+                            Ribbon message
+
+                            <input name="message"
+                                   maxlength="120"
+                                   placeholder="Your words, their keepsake">
+                        </label>
+
+                        <div class="form-grid">
+
+                            <label>
+                                Crowns · $3 each
+
+                                <input type="number"
+                                       name="crowns"
+                                       min="0"
+                                       max="20"
+                                       step="1"
+                                       value="0">
+                            </label>
+
+                            <label>
+                                Butterflies · $1 each
+
+                                <input type="number"
+                                       name="butterflies"
+                                       min="0"
+                                       max="50"
+                                       step="1"
+                                       value="0">
+                            </label>
+
+                            <label>
+                                Dahlia flowers · $5 each
+
+                                <input type="number"
+                                       name="dahlia"
+                                       min="0"
+                                       max="50"
+                                       step="1"
+                                       value="0">
+                            </label>
+
+                            <label>
+                                Plumeria flowers · $5 each
+
+                                <input type="number"
+                                       name="plumeria"
+                                       min="0"
+                                       max="50"
+                                       step="1"
+                                       value="0">
+                            </label>
+
+                        </div>
+
+                        <p class="muted">
+                            Glitter and gems apply to all normal roses,
+                            not the special flowers. Describe partial
+                            coverage in extra details for a custom quote.
+                        </p>
+
+                    </fieldset>
+
+                    <!-- SECTION 3: FULFILLMENT -->
+
+                    <fieldset>
+
+                        <legend>
+                            <span>03</span> Your special moment
+                        </legend>
+
+                        <div class="form-grid">
+
+                            <label class="choice">
+
+                                <input type="radio"
+                                       name="fulfillment"
+                                       value="Pickup"
+                                       checked>
+
+                                Pickup
+
+                                <small>
+                                    Near The Gore Rd & Ebenezer Dr
+                                </small>
+
+                            </label>
+
+                            <label class="choice">
+
+                                <input type="radio"
+                                       name="fulfillment"
+                                       value="Delivery">
+
+                                Delivery
+
+                                <small>
+                                    Local availability to be confirmed
+                                </small>
+
+                            </label>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <label>
+                                Date needed *
+
+                                <input type="date"
+                                       name="date"
+                                       required>
+                            </label>
+
+                            <label>
+                                Occasion
+
+                                <select name="occasion">
+                                    <option>Just because</option>
+                                    <option>Birthday</option>
+                                    <option>Anniversary</option>
+                                    <option>Proposal</option>
+                                    <option>Thank you</option>
+                                    <option>Valentine’s Day</option>
+                                    <option>Mother’s Day</option>
+                                    <option>Other</option>
+                                </select>
+
+                            </label>
+
+                        </div>
+
+                        <p class="muted">
+                            We recommend ordering at least 5–7 days
+                            before your event.
+                        </p>
+
+                        <p id="date-hint" class="notice" hidden>
+                            Less than 5 days away:
+                            availability will need to be confirmed.
+                        </p>
+
+                        <label id="delivery-label" hidden>
+                            Delivery area *
+
+                            <input name="area"
+                                   maxlength="150"
+                                   placeholder="Neighbourhood or postal code">
+                        </label>
+
+                    </fieldset>
+
+                    <!-- SECTION 4: CUSTOMER INFORMATION -->
+
+                    <fieldset>
+
+                        <legend>
+                            <span>04</span> The personal details
+                        </legend>
+
+                        <div class="form-grid">
+
+                            <label>
+                                Your name *
+
+                                <input name="customer"
+                                       required
+                                       maxlength="100"
+                                       autocomplete="name">
+                            </label>
+
+                            <label>
+                                Phone number *
+
+                                <input type="tel"
+                                       name="phone"
+                                       required
+                                       maxlength="25"
+                                       autocomplete="tel">
+                            </label>
+
+                        </div>
+
+                        <label>
+                            Instagram username
+                            <small>Optional, but preferred</small>
+
+                            <input name="instagram"
+                                   maxlength="80"
+                                   placeholder="@yourusername">
+                        </label>
+
+                        <label>
+                            Extra details
+
+                            <textarea name="notes"
+                                      maxlength="2000"
+                                      rows="4"
+                                      placeholder="Who is it for? Any wrapping preferences, names or little details?"></textarea>
+                        </label>
+
+                    </fieldset>
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+
+                <aside class="order-summary panel">
+
+                    <p class="eyebrow">
+                        YOUR ONE-OF-A-KIND GIFT
+                    </p>
+
+                    <h2>
+                        The little<br>
+                        <em>details.</em>
+                    </h2>
+
+                    <div id="colour-summary"></div>
+
+                    <dl id="estimate-lines"
+                        class="price-list"
+                        aria-live="polite">
+                    </dl>
+
+                    <div class="total">
+
+                        <span>Estimated total</span>
+
+                        <strong id="estimate-total">
+                            $20.00
+                        </strong>
+
+                    </div>
+
+                    <p id="flower-total" class="eyebrow"></p>
+
+                    <p class="muted">
+                        CAD · Subject to design confirmation.
+                        Delivery and special wrapping are not included.
+                    </p>
+
+                    <label class="check">
+
+                        <input type="checkbox" required>
+
+                        I understand that this is an order request,
+                        not a confirmed purchase. The Rose Room may
+                        contact me to confirm the details.
+
+                    </label>
+
+                    <button class="button full"
+                            type="submit"
+                            disabled>
+                        Submit order request <span>↗</span>
+                    </button>
+
+                    <p id="order-status"
+                       role="status"
+                       aria-live="polite">
+                        Connecting…
+                    </p>
+
+                </aside>
+
+            </form>
+
+        </section>
+
+        <!-- SUCCESS MESSAGE -->
+
+        <dialog id="order-success"
+                aria-labelledby="success-title">
+
+            <button class="close-dialog"
+                    aria-label="Close">
+                ×
+            </button>
+
+            <p class="eyebrow">
+                REQUEST SUCCESSFULLY RECEIVED
+            </p>
+
+            <h2 id="success-title">
+                A beautiful<br>
+                <em>beginning.</em>
+            </h2>
+
+            <p>
+                Thank you for choosing The Rose Room.
+                Your bouquet request has been received.
+                We’ll contact you to confirm the details.
+            </p>
+
+            <p id="request-reference"></p>
+
+            <p id="confirmed-estimate"></p>
+
+            <div class="actions">
+
+                <a class="button" href="index.html">
+                    Return home ↗
+                </a>
+
+                <button class="button secondary close-action">
+                    Keep exploring
+                </button>
+
+            </div>
+
+        </dialog>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer wrap">
+
+        <div class="footer-top">
+
+            <div>
+
+                <a class="brand" href="index.html">
+                    THE ROSE ROOM
+                </a>
+
+                <p>
+                    For the moments you wish<br>
+                    could last forever.
+                </p>
+
+            </div>
+
+            <div>
+
+                <p class="eyebrow">EXPLORE</p>
+
+                <a href="bouquets.html">Bouquets</a>
+                <a href="pricing.html">Price list</a>
+                <a href="order.html">Custom orders</a>
+
+            </div>
+
+            <div>
+
+                <p class="eyebrow">LET’S CONNECT</p>
+
+                <a href="https://www.instagram.com/the_rose_.room/?hl=en"
+                   target="_blank"
+                   rel="noopener">
+                    Instagram ↗
+                </a>
+
+                <a href="contact.html">Pickup & delivery</a>
+                <a href="policy.html">Ordering policy</a>
+
+            </div>
+
+            <div>
+
+                <p class="eyebrow">THE STUDIO</p>
+
+                <p>
+                    Brampton, Ontario<br>
+                    Near The Gore Rd & Ebenezer Dr
+                </p>
+
+                <a href="owner.html">Owner login ↗</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>© 2026 The Rose Room</span>
+            <span>Thoughtfully made. Beautifully kept.</span>
+            <span>Prices in CAD</span>
+
+        </div>
+
+    </footer>
+
+    <div id="toast"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <noscript>
+        <p class="notice">
+            Enable JavaScript to customize a bouquet
+            or use the owner dashboard.
+        </p>
+    </noscript>
+
+</body>
+</html>
