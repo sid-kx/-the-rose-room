@@ -9,15 +9,15 @@
     <title>Owner dashboard · The Rose Room</title>
 
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="css/styles.css?v=2027.1">
 
     <script src="js/model.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <script src="js/app.js?v=2027.1" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="js/supabase-config.js" defer></script>
     <script src="js/supabase-client.js" defer></script>
     <script src="js/supabase-auth.js" defer></script>
-</head>
+<script src="js/ui.js?v=2027.1" defer></script></head>
 
 <body data-page="dashboard">
 
@@ -156,7 +156,7 @@
                     order to edit it. Past orders are welcome.
                 </p>
 
-                <div class="calendar-scroll">
+                <div class="calendar-view-controls" role="group" aria-label="Calendar display"><button type="button" data-calendar-view="calendar" aria-pressed="true">Month grid</button><button type="button" data-calendar-view="list" aria-pressed="false">Order list</button></div><div class="calendar-scroll">
                     <div id="calendar" class="calendar"></div>
                 </div>
 
@@ -385,7 +385,7 @@
         </div>
 
         <div class="footer-bottom">
-            <span>© 2026 The Rose Room</span>
+            <span>© 2027 The Rose Room</span>
             <span>Thoughtfully made. Beautifully kept.</span>
             <span>Prices in CAD</span>
         </div>
@@ -398,5 +398,5 @@
         <p class="notice">Enable JavaScript to use the owner dashboard.</p>
     </noscript>
 
-</body>
+<button type="button" id="back-to-top" aria-label="Back to top" hidden>↑</button></body>
 </html>
