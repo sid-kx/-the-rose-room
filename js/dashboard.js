@@ -346,7 +346,7 @@
 
                         <button class="text-link"
                                 data-edit="${esc(o.id)}">
-                            View / edit ↗
+                            View / edit →
                         </button>
                     </div>
                 </article>
@@ -426,7 +426,7 @@
                                 class="text-link"
                                 data-request="${esc(s.id)}"
                             >
-                                View request ↗
+                                View request →
                             </button>
                         </div>
                     </article>
@@ -506,7 +506,7 @@
 
         $('#schedule-submission').textContent = scheduled
             ? 'Already on calendar'
-            : 'Add to calendar ↗';
+            : 'Add to calendar →';
 
         $('#submission-detail').showModal();
     }

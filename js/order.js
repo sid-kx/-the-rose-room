@@ -550,7 +550,7 @@
             button.disabled = false;
 
             button.innerHTML =
-                'Submit order request <span>↗</span>';
+                'Submit order request <span>→</span>';
 
         }
 
